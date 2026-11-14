@@ -42,3 +42,13 @@ while choix != "0":
     else:
         print("Option invalide, réessayez.")
 
+def supprimer_tache():
+    afficher_taches()
+    if len(taches) > 0:
+        num = input("Numéro de la tâche à supprimer : ")
+        if num.isdigit() and 1 <= int(num) <= len(taches):
+            taches.pop(int(num) - 1)
+            print("Tâche supprimée.")
+        else:
+            print("Numéro invalide.")
+print("Bienvenue dans l'application de gestion des tâches !")
