@@ -25,22 +25,19 @@ def rechercher_tache():
     if not trouve:
         print("Aucune tâche trouvée.")
 
-choix = ""
-while choix != "0":
-    print("\n=== GESTION DES TÂCHES ===")
-    print("1. Ajouter une tâche   2. Afficher   3. Rechercher   0. Quitter")
-    choix = input("Votre choix : ")
-
-    if choix == "1":
-        ajouter_tache()
-    elif choix == "2":
-        afficher_taches()
-    elif choix == "3":
-        rechercher_tache()
-    elif choix == "0":
-        print("Au revoir !")
-    else:
-        print("Option invalide, réessayez.")
+def modifier_tache():
+    afficher_taches()
+    if len(taches) > 0:
+        num = input("Numéro de la tâche à modifier : ")
+        if num.isdigit() and 1 <= int(num) <= len(taches):
+            nouveau = input("Nouveau titre : ").strip()
+            if nouveau == "":
+                print("Erreur : le titre ne peut pas être vide.")
+            else:
+                taches[int(num) - 1] = nouveau
+                print("Tâche modifiée.")
+        else:
+            print("Numéro invalide.")
 
 def supprimer_tache():
     afficher_taches()
@@ -51,4 +48,24 @@ def supprimer_tache():
             print("Tâche supprimée.")
         else:
             print("Numéro invalide.")
+
 print("Bienvenue dans l'application de gestion des tâches !")
+
+choix = ""
+while choix != "0":
+    print("\n=== GESTION DES TÂCHES ===")
+    print("1. Ajouter   2. Afficher   3. Rechercher   4. Modifier   0. Quitter")
+    choix = input("Votre choix : ")
+
+    if choix == "1":
+        ajouter_tache()
+    elif choix == "2":
+        afficher_taches()
+    elif choix == "3":
+        rechercher_tache()
+    elif choix == "4":
+        modifier_tache()
+    elif choix == "0":
+        print("Au revoir !")
+    else:
+        print("Option invalide, réessayez.")
